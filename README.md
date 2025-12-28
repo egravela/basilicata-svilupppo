@@ -1,36 +1,124 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sviluppo Basilicata - Frontend
 
-## Getting Started
+Frontend Next.js per il portale istituzionale di Sviluppo Basilicata, ente strumentale della Regione Basilicata.
 
-First, run the development server:
+## 🚀 Tech Stack
+
+- **Framework**: Next.js 14+ (App Router)
+- **Linguaggio**: TypeScript
+- **Styling**: Tailwind CSS
+- **UI Components**: shadcn/ui
+- **Icons**: Lucide React
+- **Forms**: React Hook Form + Zod
+
+## 📦 Installazione
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# Clona il repository
+git clone https://github.com/egravela/basilicata-svilupppo.git
+cd basilicata-svilupppo/frontend
+
+# Installa le dipendenze
+npm install
+
+# Copia il file di environment
+cp .env.example .env.local
+
+# Modifica .env.local con i tuoi valori
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ⚙️ Configurazione
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Crea un file `.env.local` nella root del progetto:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```env
+# WordPress API
+NEXT_PUBLIC_WORDPRESS_API_URL=https://emanueleg51.sg-host.com/wp-json
 
-## Learn More
+# Site URL
+NEXT_PUBLIC_SITE_URL=https://sviluppobasilicata.it
 
-To learn more about Next.js, take a look at the following resources:
+# Revalidation time in seconds
+REVALIDATE_TIME=60
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🛠️ Sviluppo
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+# Avvia il server di sviluppo
+npm run dev
 
-## Deploy on Vercel
+# Build per produzione
+npm run build
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+# Avvia in produzione
+npm start
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Lint
+npm run lint
+```
+
+## 📁 Struttura del Progetto
+
+```
+src/
+├── app/                    # App Router pages
+│   ├── incentivi/          # Pagine incentivi
+│   ├── progetti/           # Pagine progetti
+│   ├── news/               # Pagine news
+│   ├── eventi/             # Pagine eventi
+│   ├── societa-trasparente/ # Società Trasparente (ANAC)
+│   ├── ricerca/            # Ricerca globale
+│   └── ...                 # Altre pagine
+├── components/
+│   ├── layout/             # Header, Footer, Navigation
+│   ├── ui/                 # Componenti UI riutilizzabili
+│   └── features/           # Componenti specifici per sezione
+└── lib/
+    ├── api/                # Client API per WordPress
+    ├── types/              # TypeScript types
+    └── utils/              # Utility functions
+```
+
+## 🎨 Design System
+
+Colori istituzionali della Regione Basilicata:
+
+| Colore | Hex | Uso |
+|--------|-----|-----|
+| Primary | `#4274BE` | Azioni principali, link |
+| Accent | `#6EC1E4` | Accenti, hover |
+| Institutional | `#003E58` | Header, Footer |
+| Success | `#059669` | Stati aperti |
+| Destructive | `#dc2626` | Stati chiusi |
+| Text | `#7A7A7A` | Testo secondario |
+| Secondary | `#54595F` | Testo principale |
+
+Font: **Titillium Web** (Google Fonts)
+
+## ♿ Accessibilità
+
+Il sito è conforme alle linee guida WCAG 2.1 AA:
+
+- ✅ Struttura semantica HTML
+- ✅ Navigazione da tastiera
+- ✅ Contrasto colori >= 4.5:1
+- ✅ Skip links
+- ✅ Focus visibile
+- ✅ ARIA labels
+- ✅ Supporto reduced motion
+
+## 🚀 Deploy su Vercel
+
+1. Collega il repository GitHub a Vercel
+2. Configura le variabili d'ambiente:
+   - `NEXT_PUBLIC_WORDPRESS_API_URL`
+   - `NEXT_PUBLIC_SITE_URL`
+   - `REVALIDATE_TIME`
+3. Deploy!
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/egravela/basilicata-svilupppo)
+
+## 📄 Licenza
+
+© 2024 Sviluppo Basilicata - Tutti i diritti riservati
